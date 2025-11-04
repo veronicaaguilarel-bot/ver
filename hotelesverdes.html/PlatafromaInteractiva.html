@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Verde - Transición Sustentable</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f4f9f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #2e7d32;
+            color: white;
+            padding: 1em;
+            text-align: center;
+        }
+
+        main {
+            max-width: 800px;
+            margin: auto;
+            padding: 2em;
+        }
+
+        section {
+            background: white;
+            padding: 1.5em;
+            border-radius: 10px;
+            margin-bottom: 2em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background: #388e3c;
+            color: white;
+            border: none;
+            padding: 0.7em 1.5em;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e7d32;
+        }
+
+        .resultado {
+            background: #e8f5e9;
+            padding: 1em;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .recursos ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .recursos li {
+            background: #e0f2f1;
+            margin: 0.5em 0;
+            padding: 0.5em;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            color: #666;
+            padding: 1em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Hotel Verde 🌿</h1>
+        <p>Plataforma interactiva para hoteles sostenibles en México</p>
+    </header>
+
+    <main>
+        <section id="autodiagnostico">
+            <h2>Autodiagnóstico Energético</h2>
+            <p>Responde brevemente para conocer tu nivel de eficiencia energética:</p>
+
+            <form id="diagnosticoForm">
+                <label>1. ¿Tu hotel utiliza iluminación LED?</label><br>
+                <select name="led">
+                    <option value="si">Sí</option>
+                    <option value="no">No</option>
+                </select><br><br>
+
+                <label>2. ¿Cuentas con paneles solares?</label><br>
+                <select name="paneles">
+                    <option value="si">Sí</option>
+                    <option value="no">No</option>
+                </select><br><br>
+
+                <label>3. ¿Realizas monitoreo del consumo energético?</label><br>
+                <select name="monitoreo">
+                    <option value="si">Sí</option>
+                    <option value="no">No</option>
+                </select><br><br>
+
+                <button type="button" onclick="evaluar()">Evaluar</button>
+            </form>
+
+            <div id="resultado" class="resultado"></div>
+        </section>
+
+        <section class="recursos">
+            <h2>Base de Datos: Energías Limpias en México</h2>
+            <p>Consulta recursos para avanzar hacia un modelo sostenible:</p>
+            <ul>
+                <li><a href="https://www.gob.mx/sener" target="_blank">Secretaría de Energía (SENER)</a></li>
+                <li><a href="https://www.gob.mx/cfe" target="_blank">Comisión Federal de Electricidad (CFE) – Energía Solar</a></li>
+                <li><a href="https://www.gob.mx/conuee" target="_blank">CONUEE – Comisión Nacional para el Uso Eficiente de la Energía</a></li>
+                <li><a href="https://energialimpia.mx/" target="_blank">Plataforma Energía Limpia MX</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        © 2025 Hotel Verde | Proyecto de Sustentabilidad Hotelera
+    </footer>
+
+    <script>
+        function evaluar() {
+            const form = document.forms["diagnosticoForm"];
+            let puntaje = 0;
+            if (form["led"].value === "si") puntaje++;
+            if (form["paneles"].value === "si") puntaje++;
+            if (form["monitoreo"].value === "si") puntaje++;
+
+            const resultado = document.getElementById("resultado");
+            resultado.style.display = "block";
+
+            if (puntaje === 3) {
+                resultado.innerHTML = "<strong>Excelente:</strong> Tu hotel es altamente eficiente. Mantén la mejora continua y considera sistemas de almacenamiento energético.";
+            } else if (puntaje === 2) {
+                resultado.innerHTML = "<strong>Bueno:</strong> Estás en camino. Podrías incorporar paneles solares o monitoreo más detallado para optimizar tu consumo.";
+            } else {
+                resultado.innerHTML = "<strong>Inicio:</strong> Te recomendamos comenzar con iluminación LED y evaluar opciones de energía solar.";
+            }
+        }
+    </script>
+</body>
+</html>
